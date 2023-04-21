@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Code Editor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,400;0,500;1,400;1,500&display=swap"
+    rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+  <script type="text/javascript" src="main.js"></script>
+</head>
+
+<body>
+  <div class="container">
+    <div class="top">
+      <ul class="editor-flex">
+        <li class="editor-container">
+          <label class="editor-header"><img src="images/html.png" alt="">HTML</label>
+          <textarea id="html-editor" oninput="run()"></textarea>
+        </li>
+        <li class="editor-container">
+          <label class="editor-header"><img src="images/CSS.png" alt="">CSS</label>
+          <textarea id="css-editor" oninput="run()"></textarea>
+        </li>
+        <li class="editor-container">
+          <label class="editor-header"><img src="images/js.png" alt="">JavaScript</label>
+          <textarea id="js-editor" oninput="run()"></textarea>
+        </li>
+      </ul>
+    </div>
+    <div class="bottom">
+      <iframe id="code-output"></iframe>
+    </div>
+  </div>
+</body>
+</html>
