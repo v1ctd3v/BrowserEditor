@@ -1,37 +1,62 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <link rel="icon" type="image/svg+xml" href="/vite.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+
   <title>Live Code Editor</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,400;0,500;1,400;1,500&display=swap"
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400&family=Poppins:wght@200;300;400;500&display=swap"
     rel="stylesheet">
+
   <link href="style.css" rel="stylesheet">
-  <script type="text/javascript" src="main.js"></script>
+  <script type="module" src="main.js"></script>
+
+  <link href="prism/prism-tomorrow-night.css" rel="stylesheet" />
+  <script src="prism/prism.js"></script>
+
+  <link rel="stylesheet" href="code-input/code-input.min.css">
+  <script src="code-input/code-input.min.js"></script>
+
+  <script src="code-input/plugins/indent.min.js"></script>
+  <link rel="stylesheet" href="code-input/plugins/prism-line-numbers.min.css ">
+
+  <script>
+    codeInput.registerTemplate("syntax-highlighted",
+      codeInput.templates.prism(
+        Prism,
+        [
+          new codeInput.plugins.Indent()
+        ]
+      )
+    );
+  </script>
+
 </head>
 
 <body>
-  <div class="container">
-    <div class="top">
-      <ul class="editor-flex">
-        <li class="editor-container">
-          <label class="editor-header"><img src="images/html.png" alt="">HTML</label>
-          <textarea id="html-editor" oninput="run()"></textarea>
-        </li>
-        <li class="editor-container">
-          <label class="editor-header"><img src="images/CSS.png" alt="">CSS</label>
-          <textarea id="css-editor" oninput="run()"></textarea>
-        </li>
-        <li class="editor-container">
-          <label class="editor-header"><img src="images/js.png" alt="">JavaScript</label>
-          <textarea id="js-editor" oninput="run()"></textarea>
-        </li>
-      </ul>
+  <div class="code-editor">
+    <div class="code">
+      <div class="html-code">
+        <h1 class="code-editor-heading"><img src="images/html.png" alt="">HTML</h1>
+        <code-input class="line-numbers" id="html-input" lang="HTML"></code-input>
+      </div>
+      <div class="css-code">
+        <h1 class="code-editor-heading"><img src="images/CSS.png" alt="">CSS</h1>
+        <code-input class="line-numbers" id="css-input" lang="CSS"></code-input>
+      </div>
+      <div class="js-code">
+        <h1 class="code-editor-heading"><img src="images/js.png" alt="">JavaScript</h1>
+        <code-input class="line-numbers" id="js-input" lang="JavaScript"></code-input>
+      </div>
     </div>
-    <div class="bottom">
-      <iframe id="code-output"></iframe>
-    </div>
+    <iframe id="output-code"></iframe>
   </div>
 </body>
+
 </html>

@@ -1,14 +1,37 @@
-function run() {
-  let htmlCode = document.getElementById("html-editor").value;
-  let cssCode = document.getElementById("css-editor").value;
-  let jsCode = document.getElementById("js-editor").value;
+import DOMPurify from 'dompurify';
 
-  let output = document.getElementById("code-output");
+let htmlCode = "";
+let cssCode = "";
+let jsCode ;
 
-  console.log(htmlCode, cssCode, jsCode);
-  output.contentDocument.body.innerHTML = htmlCode +
-    "<style>" + cssCode + "</style>"
-  ;
-  output.contentWindow.eval(jsCode);
+document.querySelector('#html-input textarea').addEventListener('input', (event) => {
+  htmlCode = event.target.value;
+  run();
+});
+document.querySelector('#css-input textarea').addEventListener('input', (event) => {
+  cssCode = event.target.value;
+  run();
+});
+document.querySelector('#js-input   textarea').addEventListener('input', (event) => {
+  jsCode = event.target.value;
+  run();
+});
 
+const output = document.getElementById('output-code');
+
+function run (){
+  const sanitizedHtml = DOMPurify.sanitize(htmlCode);
+  const sanitizedCss = DOMPurify.sanitize(cssCode);
+  const sanitizedJs = DOMPurify.sanitize(jsCode);
+
+  output.contentDocument.body.innerHTML = `<style>${sanitizedCss}}</style>` + sanitizedHtml;
+
+  try {
+    if (sanitizedJs){
+      output.contentWindow.eval(sanitizedJs);
+    }
+  } catch (error) {
+    // do nothing
+  }
 }
+
